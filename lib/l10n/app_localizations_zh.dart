@@ -2847,6 +2847,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportsNavDailyReportLabel => '每日报告';
 
   @override
+  String get reportsNavWrittenOffLabel => '已核销';
+
+  @override
+  String get reportsWrittenOffHint => '坏账 / 无法收回的余额，按核销日期。不计入已收款。';
+
+  @override
+  String get reportsWrittenOffEmptyMessage => '此期间没有核销';
+
+  @override
+  String get reportsWrittenOffDateLabel => '核销日期';
+
+  @override
+  String get reportsNavCollectionsLabel => '收款';
+
+  @override
+  String get reportsCollectionsTitle => '每日收款';
+
+  @override
+  String get reportsCollectionsHint => '付款按收到当天计入，即使是较早的账单。点按某一天查看当天的付款。';
+
+  @override
+  String get reportsCollectionsReceivedLabel => '已收';
+
+  @override
+  String get reportsCollectionsRefundsLabel => '退款';
+
+  @override
+  String get reportsCollectionsNetLabel => '净收款';
+
+  @override
+  String get reportsCollectionsEmptyMessage => '此期间未收到付款';
+
+  @override
+  String reportsCollectionsBillDateLabel(String date) {
+    return '账单 $date';
+  }
+
+  @override
   String get reportsNavInventoryLabel => 'Inventory';
 
   @override
@@ -3369,7 +3407,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get invoiceSettingsColumnHsnSubtitle =>
-      'Print the HSN/SAC code column (tied to Enable GST)';
+      'Print the HSN/SAC code column (HS Code outside India). Hidden when no item on the invoice has a code';
 
   @override
   String get invoiceSettingsColumnTaxLabel => 'Show tax column';
@@ -3435,7 +3473,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get invoiceSettingsShowCustomerGstinSubtitle =>
-      'Print the customer\'s GSTIN / tax id (requires Enable GST)';
+      'Print the customer\'s GSTIN / VAT No when your own tax ID is shown on the PDF (Company Info)';
 
   @override
   String get invoiceSettingsCustomerFieldsHeader => '客户字段';
@@ -3659,7 +3697,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get invoiceSettingsShowGstFieldsSubtitle =>
-      '在发票、PDF 和 CSV 导出中显示 GSTIN 字段（HSN/SAC）';
+      '适用于在印度注册 GST 的企业：邦、供应地、反向征收、CGST/SGST、GST 单位和 GST 报表';
 
   @override
   String get invoiceSettingsShowCgstSgstLabel => '显示 CGST/SGST';
@@ -4740,6 +4778,37 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get paymentWriteOffAction => '核销';
+
+  @override
+  String get paymentWriteOffTitle => '核销余额';
+
+  @override
+  String paymentWriteOffBody(String amount) {
+    return '$amount 将作为坏账关闭——并未收到。发票及其付款记录会保留，之后可以取消核销。';
+  }
+
+  @override
+  String get paymentWriteOffReasonLabel => '原因（可选）';
+
+  @override
+  String get paymentWrittenOffLabel => '已核销';
+
+  @override
+  String get paymentPartlyWrittenOffLabel => '部分核销';
+
+  @override
+  String get paymentCancelWriteOffAction => '取消核销';
+
+  @override
+  String paymentCancelWriteOffBody(String amount) {
+    return '$amount 将重新计入未结金额。';
+  }
+
+  @override
+  String get paymentWriteOffDoneMessage => '余额已核销';
+
+  @override
   String get paymentDialogDeleteTitle => '删除付款';
 
   @override
@@ -4810,6 +4879,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentMethodUpi => 'UPI';
+
+  @override
+  String get paymentMethodCard => '银行卡';
 
   @override
   String get paymentMethodOther => '其他';

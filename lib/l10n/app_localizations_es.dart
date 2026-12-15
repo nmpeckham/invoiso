@@ -2992,6 +2992,47 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportsNavDailyReportLabel => 'Informe diario';
 
   @override
+  String get reportsNavWrittenOffLabel => 'Castigados';
+
+  @override
+  String get reportsWrittenOffHint =>
+      'Deudas incobrables / saldos irrecuperables, por fecha de castigo. No cuentan como dinero recibido.';
+
+  @override
+  String get reportsWrittenOffEmptyMessage => 'No hay castigos en este período';
+
+  @override
+  String get reportsWrittenOffDateLabel => 'Castigado el';
+
+  @override
+  String get reportsNavCollectionsLabel => 'Cobros';
+
+  @override
+  String get reportsCollectionsTitle => 'Dinero recibido por día';
+
+  @override
+  String get reportsCollectionsHint =>
+      'Los pagos cuentan el día en que se reciben, incluso de facturas anteriores. Toca un día para ver sus pagos.';
+
+  @override
+  String get reportsCollectionsReceivedLabel => 'Recibido';
+
+  @override
+  String get reportsCollectionsRefundsLabel => 'Reembolsos';
+
+  @override
+  String get reportsCollectionsNetLabel => 'Neto recibido';
+
+  @override
+  String get reportsCollectionsEmptyMessage =>
+      'No se recibieron pagos en este período';
+
+  @override
+  String reportsCollectionsBillDateLabel(String date) {
+    return 'Factura $date';
+  }
+
+  @override
   String get reportsNavInventoryLabel => 'Inventory';
 
   @override
@@ -3553,7 +3594,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceSettingsColumnHsnSubtitle =>
-      'Print the HSN/SAC code column (tied to Enable GST)';
+      'Print the HSN/SAC code column (HS Code outside India). Hidden when no item on the invoice has a code';
 
   @override
   String get invoiceSettingsColumnTaxLabel => 'Show tax column';
@@ -3619,7 +3660,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceSettingsShowCustomerGstinSubtitle =>
-      'Print the customer\'s GSTIN / tax id (requires Enable GST)';
+      'Print the customer\'s GSTIN / VAT No when your own tax ID is shown on the PDF (Company Info)';
 
   @override
   String get invoiceSettingsCustomerFieldsHeader => 'Campos del cliente';
@@ -3868,7 +3909,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceSettingsShowGstFieldsSubtitle =>
-      'Mostrar campos GSTIN (HSN/SAC) en facturas, PDF y exportaciones CSV';
+      'Para empresas registradas en GST en India: estado, lugar de suministro, inversión del sujeto pasivo, CGST/SGST, unidad GST e informes GST';
 
   @override
   String get invoiceSettingsShowCgstSgstLabel => 'Mostrar CGST/SGST';
@@ -5029,6 +5070,37 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get paymentWriteOffAction => 'Castigar';
+
+  @override
+  String get paymentWriteOffTitle => 'Castigar saldo';
+
+  @override
+  String paymentWriteOffBody(String amount) {
+    return '$amount se cerrará como deuda incobrable — no recibido. La factura y sus pagos se conservan, y puedes anular el castigo más tarde.';
+  }
+
+  @override
+  String get paymentWriteOffReasonLabel => 'Motivo (opcional)';
+
+  @override
+  String get paymentWrittenOffLabel => 'Castigado';
+
+  @override
+  String get paymentPartlyWrittenOffLabel => 'Castigado en parte';
+
+  @override
+  String get paymentCancelWriteOffAction => 'Anular castigo';
+
+  @override
+  String paymentCancelWriteOffBody(String amount) {
+    return '$amount vuelve a estar pendiente.';
+  }
+
+  @override
+  String get paymentWriteOffDoneMessage => 'Saldo castigado';
+
+  @override
   String get paymentDialogDeleteTitle => 'Eliminar pago';
 
   @override
@@ -5101,6 +5173,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paymentMethodUpi => 'UPI';
+
+  @override
+  String get paymentMethodCard => 'Tarjeta';
 
   @override
   String get paymentMethodOther => 'Otro';

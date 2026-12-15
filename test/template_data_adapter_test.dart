@@ -5,7 +5,11 @@ import 'package:invoiso/models/custom_field_def.dart';
 import 'package:invoiso/models/custom_field_value.dart';
 import 'package:invoiso/models/customer.dart';
 import 'package:invoiso/models/customer_field_settings.dart';
+import 'package:invoiso/models/company_info.dart';
 import 'package:invoiso/models/invoice.dart';
+import 'package:invoiso/models/invoice_item.dart';
+import 'package:invoiso/models/invoice_payment.dart';
+import 'package:invoiso/models/product.dart';
 import 'package:invoiso/services/gst/gstr1_builder.dart';
 import 'package:invoiso/services/pdf/pdf_preview_sample.dart';
 import 'package:invoiso/services/pdf/pdf_settings.dart';
@@ -15,6 +19,9 @@ import 'package:pdf/widgets.dart' as pw;
 
 PdfGenerationSettings _settings({
   bool showGst = true,
+  bool? showTaxId,
+  bool? showHsnColumn,
+  CompanyInfo? company,
   bool showPhone = true,
   bool showCustomerPhone = true,
   bool showDiscount = true,
@@ -26,10 +33,12 @@ PdfGenerationSettings _settings({
   CustomerFieldSettings customerFields = const CustomerFieldSettings(),
 }) =>
     PdfGenerationSettings(
-      company: PdfPreviewSample.fallbackCompany(),
+      company: company ?? PdfPreviewSample.fallbackCompany(),
       template: InvoiceTemplate.classic,
       invoicePrefix: 'INV-',
       showGst: showGst,
+      showTaxIdSetting: showTaxId,
+      showHsnColumnSetting: showHsnColumn,
       showQuantity: true,
       showDiscount: showDiscount,
       showTypeTag: true,
@@ -85,6 +94,41 @@ Map<String, dynamic> _data(Invoice inv,
     buildTemplateData(inv, settings ?? _settings(), previousBalanceDue: prev);
 
 void main() {
+  test('write-off is ignored on documents: balance, UPI amount, method (B4)',
+      () {
+    final base = _invoice();
+    InvoicePayment pay(double amount, String method) => InvoicePayment(
+        id: method, invoiceId: 't', invoiceNumber: '0042',
+        receiptNumber: 't-R1', amountPaid: amount, taxAmountPaid: 0,
+        previouslyPaid: 0, balanceAfter: 0, datePaid: DateTime(2026, 11, 22),
+        paymentMethod: method);
+    final inv = Invoice(
+      id: base.id,
+      invoiceNumber: base.invoiceNumber,
+      customer: base.customer,
+      items: base.items,
+      date: base.date,
+      type: 'Invoice',
+      taxMode: TaxMode.perItem,
+      currencyCode: 'INR',
+      payments: [
+        pay(100, 'Cash'),
+        pay(base.total - 100, badDebtPaymentMethod),
+      ],
+    );
+    expect(inv.outstandingBalance, 0); // books: settled
+    expect(inv.balanceDue, closeTo(inv.total - 100, 0.001)); // documents
+
+    final data = buildTemplateData(inv, _settings(),
+        upiId: 'sample@upi', showUpiQr: true);
+    expect(data['totals']['amountPaid'], 100);
+    expect(data['totals']['balance'], closeTo(inv.total - 100, 0.001));
+    expect(data['payment']['upiAmount'], closeTo(inv.total - 100, 0.001));
+    expect(data['payment']['upiPayload'],
+        contains('&am=${(inv.total - 100).toStringAsFixed(2)}'));
+    expect(data['invoice']['paymentMethod'], 'Cash');
+  });
+
   test('tax summary matches the GST report lines and the invoice tax', () {
     final inv = _invoice();
     final data = _data(inv);
@@ -200,6 +244,50 @@ void main() {
     expect(off['invoice']['gstLines'], isEmpty);
     expect(on['invoice']['gstLines'], isNotEmpty);
     expect(on['company']['taxLabel'], 'GSTIN');
+  });
+
+  test('tax ID and HSN column have their own settings (unset = Enable GST)', () {
+    final inv = _invoice();
+    // Never set: both follow Enable GST, like before.
+    expect(_data(inv)['company']['gstin'], isNotEmpty);
+    expect(_data(inv)['settings']['showHsn'], isTrue);
+    expect(_data(inv, settings: _settings(showGst: false))['settings']['showHsn'], isFalse);
+    // VAT business: GST off, tax ID on → company and customer tax ID print.
+    final vat = _data(inv, settings: _settings(showGst: false, showTaxId: true));
+    expect(vat['company']['gstin'], isNotEmpty);
+    expect(vat['customer']['gstin'], isNotEmpty);
+    // GST on, tax ID off → hidden.
+    expect(_data(inv, settings: _settings(showTaxId: false))['company']['gstin'], '');
+    // HSN column: own switch, and off when no line has a code.
+    expect(_data(inv, settings: _settings(showGst: false, showHsnColumn: true))['settings']['showHsn'], isTrue);
+    expect(_data(inv, settings: _settings(showHsnColumn: false))['settings']['showHsn'], isFalse);
+    final noCodes = Invoice(
+      id: 'n', invoiceNumber: '1', customer: inv.customer, date: inv.date, type: 'Invoice',
+      taxMode: TaxMode.perItem, currencyCode: 'USD', currencySymbol: r'$',
+      items: [
+        InvoiceItem(
+          product: Product(id: 'p', name: 'Widget', description: '', price: 10, stock: 1,
+              hsncode: '', tax_rate: 8.25),
+          quantity: 1,
+          unitPrice: 10,
+        ),
+      ],
+    );
+    expect(_data(noCodes)['settings']['showHsn'], isFalse);
+  });
+
+  test('HS Code label outside India; bank code label only when not IFSC', () {
+    final inv = _invoice();
+    expect(_data(inv)['settings']['hsnLabel'], 'HSN/SAC');
+    final us = CompanyInfo(name: 'EXAMPLE LLC', address: 'Austin, TX', phone: '', email: '',
+        website: '', gstin: '12-3456789', country: 'United States');
+    expect(_data(inv, settings: _settings(company: us))['settings']['hsnLabel'], 'HS Code');
+    const ifsc = BankAccount(label: 'a', bankName: 'B', accountNumber: '1', ifscCode: 'EXMP0001', isDefault: true);
+    const routing = BankAccount(label: 'a', bankName: 'B', accountNumber: '1', ifscCode: '021000021',
+        codeLabel: 'Routing Number', isDefault: true);
+    expect(buildTemplateData(inv, _settings(), bankAccount: ifsc)['bank']['codeLabel'], '');
+    expect(buildTemplateData(inv, _settings(), bankAccount: routing)['bank']['codeLabel'], 'Routing Number');
+    expect(buildTemplateData(inv, _settings(), bankAccount: routing)['bank']['accountName'], 'a');
   });
 
   test('charges split like the built-ins (taxed before tax, untaxed after) + extra discount', () {

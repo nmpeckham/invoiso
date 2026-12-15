@@ -4905,6 +4905,78 @@ abstract class AppLocalizations {
   /// **'Daily Report'**
   String get reportsNavDailyReportLabel;
 
+  /// No description provided for @reportsNavWrittenOffLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Written Off'**
+  String get reportsNavWrittenOffLabel;
+
+  /// No description provided for @reportsWrittenOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad debts / unrecoverable balances, by write-off date. Not counted as money received.'**
+  String get reportsWrittenOffHint;
+
+  /// No description provided for @reportsWrittenOffEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No write-offs in this period'**
+  String get reportsWrittenOffEmptyMessage;
+
+  /// No description provided for @reportsWrittenOffDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Written off on'**
+  String get reportsWrittenOffDateLabel;
+
+  /// No description provided for @reportsNavCollectionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get reportsNavCollectionsLabel;
+
+  /// No description provided for @reportsCollectionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money received by day'**
+  String get reportsCollectionsTitle;
+
+  /// No description provided for @reportsCollectionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments count on the day they\'re received, even for older bills. Tap a day to see its payments.'**
+  String get reportsCollectionsHint;
+
+  /// No description provided for @reportsCollectionsReceivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get reportsCollectionsReceivedLabel;
+
+  /// No description provided for @reportsCollectionsRefundsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds'**
+  String get reportsCollectionsRefundsLabel;
+
+  /// No description provided for @reportsCollectionsNetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Net received'**
+  String get reportsCollectionsNetLabel;
+
+  /// No description provided for @reportsCollectionsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments received in this period'**
+  String get reportsCollectionsEmptyMessage;
+
+  /// No description provided for @reportsCollectionsBillDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {date}'**
+  String reportsCollectionsBillDateLabel(String date);
+
   /// No description provided for @reportsNavInventoryLabel.
   ///
   /// In en, this message translates to:
@@ -5826,7 +5898,7 @@ abstract class AppLocalizations {
   /// No description provided for @invoiceSettingsColumnHsnSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Print the HSN/SAC code column (tied to Enable GST)'**
+  /// **'Print the HSN/SAC code column (HS Code outside India). Hidden when no item on the invoice has a code'**
   String get invoiceSettingsColumnHsnSubtitle;
 
   /// No description provided for @invoiceSettingsColumnTaxLabel.
@@ -5940,7 +6012,7 @@ abstract class AppLocalizations {
   /// No description provided for @invoiceSettingsShowCustomerGstinSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Print the customer\'s GSTIN / tax id (requires Enable GST)'**
+  /// **'Print the customer\'s GSTIN / VAT No when your own tax ID is shown on the PDF (Company Info)'**
   String get invoiceSettingsShowCustomerGstinSubtitle;
 
   /// No description provided for @invoiceSettingsCustomerFieldsHeader.
@@ -6366,7 +6438,7 @@ abstract class AppLocalizations {
   /// No description provided for @invoiceSettingsShowGstFieldsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'For GST-registered businesses: GSTIN, HSN/SAC, state, place of supply and GST unit on invoices, PDFs and exports, plus GST reports'**
+  /// **'For GST-registered businesses in India: state, place of supply, reverse charge, CGST/SGST, GST unit and GST reports. Your tax ID and the HSN/SAC column have their own switches'**
   String get invoiceSettingsShowGstFieldsSubtitle;
 
   /// No description provided for @invoiceSettingsShowCgstSgstLabel.
@@ -8379,6 +8451,60 @@ abstract class AppLocalizations {
   /// **'Failed to record payment: {error}'**
   String paymentDialogRecordFailedMessage(String error);
 
+  /// No description provided for @paymentWriteOffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write off'**
+  String get paymentWriteOffAction;
+
+  /// No description provided for @paymentWriteOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write off balance'**
+  String get paymentWriteOffTitle;
+
+  /// No description provided for @paymentWriteOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} will be closed as bad debt — not received. The invoice and its payments are kept, and you can cancel the write-off later.'**
+  String paymentWriteOffBody(String amount);
+
+  /// No description provided for @paymentWriteOffReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get paymentWriteOffReasonLabel;
+
+  /// No description provided for @paymentWrittenOffLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Written off'**
+  String get paymentWrittenOffLabel;
+
+  /// No description provided for @paymentPartlyWrittenOffLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly written off'**
+  String get paymentPartlyWrittenOffLabel;
+
+  /// No description provided for @paymentCancelWriteOffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel write-off'**
+  String get paymentCancelWriteOffAction;
+
+  /// No description provided for @paymentCancelWriteOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} goes back to outstanding.'**
+  String paymentCancelWriteOffBody(String amount);
+
+  /// No description provided for @paymentWriteOffDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance written off'**
+  String get paymentWriteOffDoneMessage;
+
   /// No description provided for @paymentDialogDeleteTitle.
   ///
   /// In en, this message translates to:
@@ -8510,6 +8636,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UPI'**
   String get paymentMethodUpi;
+
+  /// No description provided for @paymentMethodCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get paymentMethodCard;
 
   /// No description provided for @paymentMethodOther.
   ///
