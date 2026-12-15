@@ -40,7 +40,7 @@ class PurchaseRegisterExport {
     required String periodLabel,
     required CompanyInfo? company,
     required String datePattern,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
     pw.ThemeData? theme, // tests pass a font theme
   }) async {
     final doc = pw.Document(theme: theme ?? await PdfFontService.loadTheme());

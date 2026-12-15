@@ -35,7 +35,7 @@ pw.MultiPage buildExecutiveTemplate(
   double logoSizePx = 90,
   Uint8List? logoBytes,
   String thankYouNote = '',
-  bool showFooterBranding = true,
+  bool showFooterBranding = false,
   PdfColor? themeColor,
   Uint8List? signatureBytes,
   String signaturePosition = 'left',

@@ -72,7 +72,7 @@ class TemplateOptions {
     this.showDescription = false,
     this.signaturePosition = 'left',
     this.signatureSizePx = 50,
-    this.showFooterBranding = true,
+    this.showFooterBranding = false,
     this.footerFontSize = 8,
     this.thankYouNote = '',
     this.themeColor,

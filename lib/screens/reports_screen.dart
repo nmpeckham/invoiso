@@ -180,7 +180,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   int _inventoryPage = 0;
   int _inventoryPageSize = 25;
 
-  bool _showFooterBranding = true;
+  bool _showFooterBranding = false;
   bool _showGstFields = false;
 
   // Formatting

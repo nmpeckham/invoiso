@@ -1568,7 +1568,7 @@ class ReportService {
     List<InventoryValuationRow> rows,
     InventoryValuationSummary summary, {
     required String currencySymbol,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
   }) async {
     final theme = await PdfFontService.loadTheme();
     final doc = pw.Document(theme: theme);
@@ -2068,7 +2068,7 @@ class ReportService {
     List<DailyLine> lines, {
     required String currencySymbol,
     required String dateRangeLabel,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
     bool cashUpi = false,
   }) async {
     final theme = await PdfFontService.loadTheme();
@@ -2195,7 +2195,7 @@ class ReportService {
     RevenueKpi kpi, {
     required String currencySymbol,
     required String dateRangeLabel,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
   }) async {
     final theme = await PdfFontService.loadTheme();
     final doc = pw.Document(theme: theme);
@@ -2349,7 +2349,7 @@ class ReportService {
     List<AgedReceivable> detail, {
     required String currencySymbol,
     required String asOfLabel,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
     bool payables = false, // aged purchase bills: supplier / bill no.
   }) async {
     final theme = await PdfFontService.loadTheme();
@@ -2505,7 +2505,7 @@ class ReportService {
     List<TaxBucket> buckets, {
     required String currencySymbol,
     required String dateRangeLabel,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
     bool showGst = false,
   }) async {
     final theme = await PdfFontService.loadTheme();
@@ -2601,7 +2601,7 @@ class ReportService {
     List<TopCustomer> list, {
     required String currencySymbol,
     required String dateRangeLabel,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
   }) async {
     final theme = await PdfFontService.loadTheme();
     final doc = pw.Document(theme: theme);
@@ -2703,7 +2703,7 @@ class ReportService {
     required String currencySymbol,
     required String dateRangeLabel,
     bool rankByProfit = false,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
   }) async {
     final theme = await PdfFontService.loadTheme();
     final doc = pw.Document(theme: theme);
@@ -2811,7 +2811,7 @@ class ReportService {
     List<InvoiceStatusRow> list, {
     required String currencySymbol,
     required String dateRangeLabel,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
   }) async {
     final theme = await PdfFontService.loadTheme();
     final doc = pw.Document(theme: theme);

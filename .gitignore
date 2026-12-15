@@ -96,3 +96,5 @@ thermal_printer_test/
 sample_layouts/
 # Private .invoiso codec, copied in for official builds only (never commit)
 lib/services/templates/invt_codec.dart
+# Widget Preview related
+.widget_preview/

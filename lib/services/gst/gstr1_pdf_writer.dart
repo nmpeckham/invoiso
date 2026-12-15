@@ -22,7 +22,7 @@ class Gstr1PdfWriter {
     required String periodLabel,
     required CompanyInfo? company,
     required String datePattern,
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
     pw.ThemeData? theme, // tests pass a font theme; app loads the bundled one
   }) async {
     final doc = pw.Document(theme: theme ?? await PdfFontService.loadTheme());

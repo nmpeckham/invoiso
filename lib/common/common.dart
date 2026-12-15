@@ -444,7 +444,7 @@ enum LogoPosition { left, right }
 String taxLabel(String? country) {
   if (country == null || country.isEmpty || country == 'India') return 'GSTIN';
   if (country == 'Nepal') return 'VAT Registration Number';
-  return 'Tax/VAT No';
+  return 'HST#';
 }
 
 /// Returns the label for a personal tax ID field.

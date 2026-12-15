@@ -13,7 +13,7 @@ import 'package:invoiso/utils/formatters.dart';
 class CustomerStatementPdfService {
   static Future<Uint8List> export(
     List<CustomerStatement> statements, {
-    bool showFooterBranding = true,
+    bool showFooterBranding = false,
     bool supplier = false, // supplier statement: bills credit, payments debit
   }) async {
     await AmountFormat.load(); // Number format setting

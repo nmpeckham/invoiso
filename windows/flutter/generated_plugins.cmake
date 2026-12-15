@@ -6,10 +6,10 @@ list(APPEND FLUTTER_PLUGIN_LIST
   file_selector_windows
   printing
   screen_retriever_windows
-  share_plus
   syncfusion_pdfviewer_windows
   thermal_printer
   url_launcher_windows
+  share_plus
   window_manager
 )
 
